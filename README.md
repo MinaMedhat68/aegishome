@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open the local address printed by Vite. For a reproducible install use `npm ci`.
+Open [localhost:3000](http://localhost:3000). Development and preview both use port 3000. Stop one before starting the other. If the port is busy, Vite exits instead of switching ports. For a reproducible install use `npm ci`.
 
 ## Validate and build
 
