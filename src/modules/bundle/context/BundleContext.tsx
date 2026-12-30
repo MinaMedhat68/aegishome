@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from "react";
-import { summarize, type Configuration } from "./calculations";
-import { loadBundle, saveBundle } from "./persistence";
+import { summarize, type Configuration } from "../utils/calculations";
+import { loadBundle, saveBundle } from "../utils/persistence";
 
 function useBuilder() {
   const [config, setConfig] = useState(loadBundle);

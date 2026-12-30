@@ -3,8 +3,8 @@ import {
   decrementQuantity,
   getVariantQuantity,
   incrementQuantity,
-} from "../bundle/calculations";
-import { useBundle } from "../bundle/BundleContext";
+} from "../../bundle/utils/calculations";
+import { useBundle } from "../../bundle/context/BundleContext";
 
 export function QuantityStepper({ id, label }: { id: string; label: string }) {
   const { config, update } = useBundle();

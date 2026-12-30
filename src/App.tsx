@@ -1,8 +1,8 @@
 import { Header } from "./components/Header";
-import { BundleProvider } from "./modules/bundle/BundleContext";
-import { Summary } from "./modules/bundle/Summary";
-import { ProductCard } from "./modules/products/ProductCard";
-import { products } from "./modules/products/catalog";
+import { BundleProvider } from "./modules/bundle/context/BundleContext";
+import { Summary } from "./modules/bundle/_components/Summary";
+import { ProductCard } from "./modules/products/_components/ProductCard";
+import { products } from "./modules/products/data/catalog";
 
 export function App() {
   return (

@@ -1,6 +1,6 @@
 import { ChevronRight, House, Shield, ShoppingCart } from "lucide-react";
-import { useBundle } from "../modules/bundle/BundleContext";
-import { money, discountPercent } from "../modules/bundle/calculations";
+import { useBundle } from "../modules/bundle/context/BundleContext";
+import { money, discountPercent } from "../modules/bundle/utils/calculations";
 
 export function Header() {
   const {

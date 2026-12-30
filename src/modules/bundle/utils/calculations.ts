@@ -1,4 +1,4 @@
-import { options, products } from "../products/catalog";
+import { options, products } from "../../products/data/catalog";
 export type Configuration = {
   bundle: Record<string, Record<string, number>>;
   selectedVariants: Record<string, string>;

@@ -1,6 +1,6 @@
-import { money } from "../bundle/calculations";
-import { useBundle } from "../bundle/BundleContext";
-import type { Product } from "./catalog";
+import { money } from "../../bundle/utils/calculations";
+import { useBundle } from "../../bundle/context/BundleContext";
+import type { Product } from "../data/catalog";
 import { QuantityStepper } from "./QuantityStepper";
 import { VariantSelector } from "./VariantSelector";
 

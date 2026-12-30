@@ -1,6 +1,6 @@
-import { selectVariant } from "../bundle/calculations";
-import { useBundle } from "../bundle/BundleContext";
-import type { Product } from "./catalog";
+import { selectVariant } from "../../bundle/utils/calculations";
+import { useBundle } from "../../bundle/context/BundleContext";
+import type { Product } from "../data/catalog";
 
 export function VariantSelector({ product }: { product: Product }) {
   const { config, update } = useBundle();
