@@ -1,9 +1,5 @@
-import {
-  initialConfiguration,
-  options,
-  products,
-  type Configuration,
-} from "./bundle";
+import { options, products } from "../products/catalog";
+import { initialConfiguration, type Configuration } from "./calculations";
 const storageKey = "aegishome.bundle.v1";
 export function saveBundle(state: Configuration) {
   try {

@@ -1,7 +1,7 @@
-﻿import { Bookmark, CircleCheck, ShoppingBag, X } from "lucide-react";
+import { Bookmark, CircleCheck, ShoppingBag, X } from "lucide-react";
 import { useRef } from "react";
-import { discountPercent, money } from "./bundle";
-import { useBundle } from "./context";
+import { discountPercent, money } from "./calculations";
+import { useBundle } from "./BundleContext";
 
 function Breakdown() {
   const {

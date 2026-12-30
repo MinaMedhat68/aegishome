@@ -1,23 +1,20 @@
-import products from "./products.json";
-export { products };
-export type Product = (typeof products)[number];
+import { options, products } from "../products/catalog";
 export type Configuration = {
   bundle: Record<string, Record<string, number>>;
   selectedVariants: Record<string, string>;
 };
+
 export const discountPercent = 15;
-export const options = (product: Product) =>
-  product.variants.length
-    ? product.variants
-    : [{ id: "default", label: "Default", color: "" }];
+
 export function initialConfiguration(): Configuration {
   return {
     bundle: {},
     selectedVariants: Object.fromEntries(
-      products.map((p) => [p.id, options(p)[0].id]),
+      products.map((product) => [product.id, options(product)[0].id]),
     ),
   };
 }
+
 export function getVariantQuantity(
   state: Configuration,
   id: string,
@@ -25,6 +22,7 @@ export function getVariantQuantity(
 ) {
   return state.bundle[id]?.[key] ?? 0;
 }
+
 export function updateVariantQuantity(
   state: Configuration,
   id: string,
@@ -40,19 +38,36 @@ export function updateVariantQuantity(
     },
   };
 }
-export const incrementQuantity = (s: Configuration, id: string, key: string) =>
-  updateVariantQuantity(s, id, key, getVariantQuantity(s, id, key) + 1);
-export const decrementQuantity = (s: Configuration, id: string, key: string) =>
-  updateVariantQuantity(s, id, key, getVariantQuantity(s, id, key) - 1);
-export const selectVariant = (s: Configuration, id: string, key: string) => ({
-  ...s,
-  selectedVariants: { ...s.selectedVariants, [id]: key },
+
+export const incrementQuantity = (
+  state: Configuration,
+  id: string,
+  key: string,
+) =>
+  updateVariantQuantity(state, id, key, getVariantQuantity(state, id, key) + 1);
+
+export const decrementQuantity = (
+  state: Configuration,
+  id: string,
+  key: string,
+) =>
+  updateVariantQuantity(state, id, key, getVariantQuantity(state, id, key) - 1);
+
+export const selectVariant = (
+  state: Configuration,
+  id: string,
+  key: string,
+) => ({
+  ...state,
+  selectedVariants: { ...state.selectedVariants, [id]: key },
 });
+
 export function getTotalQuantity(state: Configuration) {
   return Object.values(state.bundle)
     .flatMap((row) => Object.values(row))
     .reduce((a, b) => a + b, 0);
 }
+
 export function summarize(state: Configuration) {
   const lines = products.flatMap((product) =>
     options(product).flatMap((variant) => {
@@ -73,5 +88,6 @@ export function summarize(state: Configuration) {
     count: getTotalQuantity(state),
   };
 }
+
 export const money = (cents: number, full = false) =>
   "$" + (cents / 100).toFixed(full || cents % 100 ? 2 : 0);
